@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Flow | $70 Dryer Vent Cleaning</title>
+    <meta name="description" content="Professional dryer vent cleaning for just $70. Serving a 40-mile radius. Prevent fires and save money. Call (314) 661-0296.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f97316; /* Orange-500 */
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            border: 2px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+
+        /* Chart Containers */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 250px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #f97316;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Mobile Sticky Button spacing */
+        body { padding-bottom: 80px; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo Area -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-200">
+                    💨
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-xl font-extrabold text-slate-900 tracking-tight">Clear<span class="text-blue-600">Flow</span></span>
+                    <span class="block text-xs text-slate-500 font-medium uppercase tracking-wider">$70 Flat Rate Cleaning</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 font-semibold text-sm">
+                <a href="#calculator" class="text-slate-600 hover:text-blue-600 transition">Savings Tool</a>
+                <a href="#ai-expert" class="text-slate-600 hover:text-blue-600 transition flex items-center gap-1"><span class="text-orange-500">✨</span> Ask an Expert</a>
+                <a href="#services" class="text-slate-600 hover:text-blue-600 transition">Services</a>
+                <a href="#contact" class="bg-orange-500 text-white px-6 py-2.5 rounded-full hover:bg-orange-600 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Book for $70
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-3xl text-slate-700 focus:outline-none p-1">
+                &#8801;
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden bg-white border-t border-slate-100 md:hidden absolute w-full shadow-xl animate-fade-in-down">
+            <div class="flex flex-col p-4 space-y-4 font-semibold">
+                <a href="#calculator" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg">Savings Calculator</a>
+                <a href="#ai-expert" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg">✨ Ask an Expert</a>
+                <a href="#services" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 rounded-lg">Services</a>
+                <a href="#contact" class="block px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-center">Book Now ($70)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-32 px-6 overflow-hidden relative">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-100 rounded-full opacity-30 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-orange-100 rounded-full opacity-30 blur-3xl"></div>
+
+        <div class="container mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-orange-100 border border-orange-200 text-orange-800 px-4 py-1.5 rounded-full text-sm font-bold mb-6 shadow-sm">
+                    <span>🏷️</span> Special Offer: $70 Per Vent
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight mb-6 text-slate-900">
+                    Professional Cleaning. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">Flat Rate Price.</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    We serve a 40-mile radius with a simple promise: We clean your dryer vent for just $70. No hidden fees. Restore efficiency and safety today.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#calculator" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold shadow-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                        <span>Check My Risk</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="tel:3146610296" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-bold hover:bg-slate-50 transition shadow-sm flex items-center justify-center gap-2">
+                        <span>📞</span> (314) 661-0296
+                    </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="mt-10 pt-8 border-t border-slate-200 flex flex-wrap justify-center lg:justify-start gap-6 text-sm font-semibold text-slate-500">
+                    <div class="flex items-center gap-2"><span class="text-green-500 text-lg">✓</span> 40-Mile Service Range</div>
+                    <div class="flex items-center gap-2"><span class="text-green-500 text-lg">✓</span> $70 Flat Rate</div>
+                    <div class="flex items-center gap-2"><span class="text-green-500 text-lg">✓</span> Fully Insured</div>
+                </div>
+            </div>
+
+            <!-- Hero Visual: "The Problem" Chart -->
+            <div class="bg-white p-6 rounded-2xl shadow-2xl border border-slate-100 transform rotate-1 hover:rotate-0 transition duration-500">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800">Why Clean Vents Matter</h3>
+                    <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded">Live Data</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="heroChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-slate-400 mt-4 italic">Lint buildup reduces airflow by up to 90%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CALCULATOR SECTION -->
+    <section id="calculator" class="py-20 bg-slate-900 text-white relative">
+        <!-- Section Header -->
+        <div class="container mx-auto px-6 max-w-6xl mb-12 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Is Your Dryer Wasting Money?</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">
+                A $70 cleaning can save you hundreds in electricity. Use the tool below to calculate your waste.
+            </p>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- Input Panel -->
+                <div class="lg:col-span-4 bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-2xl">
+                    <div class="flex items-center gap-2 mb-8 text-orange-400 font-bold text-sm uppercase tracking-widest">
+                        <span>⚙️</span> Configure Usage
+                    </div>
+                    
+                    <!-- Slider 1 -->
+                    <div class="mb-10">
+                        <div class="flex justify-between mb-3">
+                            <label class="font-bold text-slate-200">Laundry Loads / Week</label>
+                            <span id="loadsDisplay" class="bg-blue-600 text-white px-3 py-1 rounded-lg font-bold">6</span>
+                        </div>
+                        <input type="range" id="loadsInput" min="1" max="20" value="6">
+                        <div class="flex justify-between text-xs text-slate-500 mt-2">
+                            <span>Light Use</span>
+                            <span>Heavy Use</span>
+                        </div>
+                    </div>
+
+                    <!-- Slider 2 -->
+                    <div class="mb-10">
+                        <div class="flex justify-between mb-3">
+                            <label class="font-bold text-slate-200">Years Since Cleaning</label>
+                            <span id="yearsDisplay" class="bg-orange-500 text-white px-3 py-1 rounded-lg font-bold">1.5</span>
+                        </div>
+                        <input type="range" id="yearsInput" min="0" max="5" step="0.5" value="1.5">
+                        <div class="flex justify-between text-xs text-slate-500 mt-2">
+                            <span>Just Cleaned</span>
+                            <span>Overdue</span>
+                        </div>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div class="mt-8 p-6 bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl border border-slate-600 text-center shadow-inner">
+                        <div class="text-slate-400 text-sm font-medium mb-1">Estimated Money Wasted / Year</div>
+                        <div class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400" id="moneyResult">
+                            $0
+                        </div>
+                        <div class="text-xs text-slate-500 mt-2">Compare this to our $70 fee!</div>
+                    </div>
+                    
+                    <!-- AI Feature 1: Safety Audit Button -->
+                    <div class="mt-6">
+                         <button id="generateAuditBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                            <span>✨ Analyze My Risk with AI</span>
+                        </button>
+                        <div id="auditResult" class="hidden mt-4 p-4 bg-indigo-900/50 border border-indigo-500/30 rounded-xl text-sm text-indigo-100 leading-relaxed animate-fade-in-down">
+                            <!-- AI Content will go here -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Output Panel (Charts) -->
+                <div class="lg:col-span-8 grid md:grid-cols-2 gap-6">
+                    <!-- Chart 1: Efficiency -->
+                    <div class="bg-white rounded-3xl p-6 text-slate-900 shadow-lg">
+                        <h4 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                            <span>📉</span> Efficiency Loss
+                        </h4>
+                        <div class="chart-container">
+                            <canvas id="efficiencyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Risk Gauge -->
+                    <div class="bg-white rounded-3xl p-6 text-slate-900 shadow-lg flex flex-col">
+                        <h4 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                            <span>🔥</span> Fire Risk Score
+                        </h4>
+                        <div class="chart-container relative flex items-center justify-center flex-grow">
+                            <canvas id="riskChart"></canvas>
+                            <!-- Gauge Center Text -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pt-4">
+                                <span id="riskText" class="text-3xl font-black text-slate-800">LOW</span>
+                                <span class="text-xs text-slate-400 uppercase font-bold">Risk Level</span>
+                            </div>
+                        </div>
+                        <!-- Dynamic Status Message -->
+                        <div id="recommendationBox" class="mt-4 p-3 bg-green-100 text-green-800 text-sm font-bold rounded-xl text-center border border-green-200">
+                            Status: Safe Operation
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">One Service. One Price.</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    We keep it simple. Professional cleaning for a flat rate, covering everything from the back of your dryer to the outside vent hood.
+                </p>
+            </div>
+
+            <!-- Single Service Card -->
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100 flex flex-col md:flex-row items-center gap-8 transform hover:-translate-y-1 transition duration-300">
+                <div class="w-24 h-24 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-5xl shadow-lg flex-shrink-0">
+                    🧹
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <h3 class="text-3xl font-bold text-slate-900 mb-3">Complete Vent Cleaning</h3>
+                    <div class="text-4xl font-black text-orange-500 mb-4">$70.00 <span class="text-lg text-slate-400 font-normal">/ per vent</span></div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Includes rotary brush cleaning of the entire duct run, lint removal from the dryer connection, and an exterior vent check. We use industrial HEPA vacuums to ensure no mess is left behind.
+                    </p>
+                    <ul class="text-slate-500 space-y-2 mb-6">
+                        <li class="flex items-center gap-2 justify-center md:justify-start"><span class="text-green-500 font-bold">✓</span> 40-Mile Service Radius</li>
+                        <li class="flex items-center gap-2 justify-center md:justify-start"><span class="text-green-500 font-bold">✓</span> Increases Airflow Instantly</li>
+                        <li class="flex items-center gap-2 justify-center md:justify-start"><span class="text-green-500 font-bold">✓</span> Reduces Fire Hazard</li>
+                    </ul>
+                    <a href="#contact" class="inline-block bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-800 transition">
+                        Schedule Cleaning
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI EXPERT Q&A SECTION -->
+    <section id="ai-expert" class="py-20 bg-white border-t border-slate-100">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl p-8 md:p-12 shadow-sm border border-blue-100">
+                <div class="text-center mb-8">
+                    <span class="bg-white text-indigo-600 font-bold px-3 py-1 rounded-full text-xs shadow-sm mb-4 inline-block border border-indigo-100">✨ Powered by Gemini AI</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-3">Ask the Vent Expert</h2>
+                    <p class="text-slate-600">
+                        Not sure if you need the $70 cleaning? Ask our AI assistant for instant troubleshooting advice.
+                    </p>
+                </div>
+
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex gap-2 mb-4">
+                        <input type="text" id="expertQuestion" class="flex-grow px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" placeholder="Ex: Why does my laundry room smell like burning?">
+                        <button id="askExpertBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition flex-shrink-0">
+                            Ask
+                        </button>
+                    </div>
+                    
+                    <!-- AI Response Area -->
+                    <div id="expertResponseContainer" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                                🤖
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 mb-1">Virtual Technician</div>
+                                <div id="expertResponseText" class="text-slate-700 leading-relaxed">
+                                    <!-- Response goes here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-blue-600 text-white relative overflow-hidden">
+        <!-- Decor -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-10">
+            <div class="absolute w-96 h-96 bg-white rounded-full -top-20 -left-20"></div>
+            <div class="absolute w-96 h-96 bg-white rounded-full bottom-0 right-0"></div>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Ready to Restore Safety?</h2>
+                <p class="text-blue-100 text-lg">
+                    Serving a 40-mile radius. Book your $70 cleaning today.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden md:flex text-slate-800">
+                <!-- Form Side -->
+                <div class="p-8 md:p-10 md:w-3/5">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Request Cleaning</h3>
+                    
+                    <!-- NOTE: Form is set up for Formspree/Netlify. If using pure Firebase Hosting, you need a backend service. 
+                         This placeholder works visually but needs a 'action' URL to send email. -->
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" placeholder="Your Name">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">Phone</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" placeholder="(314) ...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">Zip Code</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" placeholder="63...">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">Service Type</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                                <option>Standard Cleaning ($70)</option>
+                                <option>Questions / Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                            Book Appointment
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Info Side -->
+                <div class="bg-slate-900 p-8 md:p-10 md:w-2/5 text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-blue-400">Contact Info</h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4">
+                                <span class="text-2xl">📞</span>
+                                <div>
+                                    <div class="text-slate-400 text-xs uppercase font-bold">Phone</div>
+                                    <div class="text-lg font-bold">
+                                        <a href="tel:3146610296" class="hover:text-blue-400 transition">(314) 661-0296</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="text-2xl">📍</span>
+                                <div>
+                                    <div class="text-slate-400 text-xs uppercase font-bold">Service Area</div>
+                                    <div class="text-lg font-bold">40-Mile Radius</div>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="text-2xl">✉️</span>
+                                <div>
+                                    <div class="text-slate-400 text-xs uppercase font-bold">Email</div>
+                                    <div class="text-lg font-bold text-sm">
+                                        <a href="mailto:clearflow41@gmail.com" class="hover:text-blue-400 transition">clearflow41@gmail.com</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-slate-700">
+                        <div class="flex text-yellow-400 mb-2">★★★★★</div>
+                        <p class="text-sm text-slate-400 italic">
+                            "Did great would recommend"
+                        </p>
+                        <div class="mt-2 text-orange-400 font-bold text-sm">- Dawn Light</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-500 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h4 class="text-white font-bold text-lg">Clear Flow Vent Cleaning</h4>
+                <p class="text-sm mt-1">&copy; 2025. Serving a 40-mile radius.</p>
+            </div>
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Call Button (Only visible on mobile) -->
+    <div class="fixed bottom-4 left-4 right-4 md:hidden z-50">
+        <a href="tel:3146610296" class="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-full shadow-2xl border-2 border-white/20">
+            <span class="text-xl">📞</span> Call Now ($70)
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. UI Interactions ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Form Submission Mock (Because pure Firebase hosting doesn't send email)
+        // Ideally replace with Formspree in production
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "✓ Request Sent!";
+            btn.classList.remove('bg-orange-500');
+            btn.classList.add('bg-green-500');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.add('bg-orange-500');
+                btn.classList.remove('bg-green-500');
+                e.target.reset();
+                alert("Request sent! (Note: To make this form send real emails, please set up a Formspree.io account and add your link to the form action)");
+            }, 2000);
+        });
+
+        // --- 2. Chart Configurations ---
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // A. Hero Chart (Comparison)
+        new Chart(document.getElementById('heroChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Clogged Vent', 'Clean Vent'],
+                datasets: [{
+                    label: 'Airflow (ft/min)',
+                    data: [200, 1500],
+                    backgroundColor: ['#cbd5e1', '#2563eb'],
+                    borderRadius: 8,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { display: false, grid: { display: false } }, 
+                    x: { grid: { display: false }, ticks: { font: { weight: 'bold' } } } 
+                }
+            }
+        });
+
+        // B. Efficiency Line Chart
+        const effChart = new Chart(document.getElementById('efficiencyChart'), {
+            type: 'line',
+            data: {
+                labels: ['New', '1 Year', '2 Years', '3 Years', '4 Years'],
+                datasets: [{
+                    label: 'Dryer Efficiency',
+                    data: [100, 90, 80, 70, 60],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { min: 40, max: 100 } }
+            }
+        });
+
+        // C. Risk Gauge (Donut)
+        const riskChart = new Chart(document.getElementById('riskChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Risk Score', 'Safe Zone'],
+                datasets: [{
+                    data: [10, 90],
+                    backgroundColor: ['#10b981', '#f1f5f9'],
+                    borderWidth: 0,
+                    cutout: '85%',
+                    circumference: 180,
+                    rotation: 270,
+                    borderRadius: 20
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } }
+            }
+        });
+
+        // --- 3. Calculator Logic ---
+        const loadsInput = document.getElementById('loadsInput');
+        const yearsInput = document.getElementById('yearsInput');
+        
+        function updateCalculator() {
+            const loads = parseInt(loadsInput.value);
+            const years = parseFloat(yearsInput.value);
+            
+            // Update Labels
+            document.getElementById('loadsDisplay').innerText = loads;
+            document.getElementById('loadsDisplay').className = loads > 10 ? "bg-orange-500 text-white px-3 py-1 rounded-lg font-bold" : "bg-blue-600 text-white px-3 py-1 rounded-lg font-bold";
+            
+            document.getElementById('yearsDisplay').innerText = years + (years === 1 ? " Year" : " Years");
+            
+            // Math Logic
+            const baseCost = loads * 52 * 0.60;
+            const efficiencyLoss = years * 0.10 * (loads / 5); // loads accelerate clogging
+            const wastedMoney = Math.min(baseCost * 0.5, baseCost * efficiencyLoss); // Cap at 50% waste
+            
+            // Animate Money Text
+            document.getElementById('moneyResult').innerText = `$${Math.round(wastedMoney)}`;
+            
+            // Update Risk Chart
+            let riskScore = Math.min(100, (years * 15) + (loads * 2));
+            let color = '#10b981'; // Green
+            let text = "LOW";
+            let status = "Status: Safe Operation";
+            let statusClass = "mt-4 p-3 bg-green-100 text-green-800 text-sm font-bold rounded-xl text-center border border-green-200";
+            
+            if (riskScore > 40) {
+                color = '#f59e0b'; // Orange
+                text = "MED";
+                status = "Status: Cleaning Recommended";
+                statusClass = "mt-4 p-3 bg-orange-100 text-orange-800 text-sm font-bold rounded-xl text-center border border-orange-200";
+            }
+            if (riskScore > 75) {
+                color = '#ef4444'; // Red
+                text = "HIGH";
+                status = "Status: HIGH RISK - Book Now";
+                statusClass = "mt-4 p-3 bg-red-100 text-red-800 text-sm font-bold rounded-xl text-center border border-red-200 animate-pulse";
+            }
+            
+            riskChart.data.datasets[0].backgroundColor[0] = color;
+            riskChart.data.datasets[0].data = [riskScore, 100-riskScore];
+            riskChart.update();
+            
+            const riskTextEl = document.getElementById('riskText');
+            riskTextEl.innerText = text;
+            riskTextEl.style.color = color;
+            
+            const recBox = document.getElementById('recommendationBox');
+            recBox.className = statusClass;
+            recBox.innerText = status;
+
+            // Update Efficiency Curve
+            const dropRate = 10 + (loads * 0.5); 
+            const newData = [100];
+            for(let i=1; i<5; i++) {
+                newData.push(Math.max(50, 100 - (i * dropRate)));
+            }
+            effChart.data.datasets[0].data = newData;
+            effChart.update();
+        }
+
+        loadsInput.addEventListener('input', updateCalculator);
+        yearsInput.addEventListener('input', updateCalculator);
+        updateCalculator(); // Init
+
+        // --- 4. GEMINI API INTEGRATION ---
+        // NOTE: If hosting on Netlify/GitHub Pages, you must add your API Key here for AI to work.
+        // If you do not have one, leave it blank. The AI buttons will gracefully fail or show an error.
+        
+        const apiKey = ""; 
+        
+        async function callGemini(prompt, systemInstruction) {
+            if (!apiKey) return "Error: API Key Missing. Please add your Gemini API Key to the code to use this feature.";
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+            
+            // Exponential Backoff Logic
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't generate a response right now.";
+                } catch (e) {
+                    if (i === 4) return "Error: Unable to connect to AI service after multiple attempts.";
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+
+        // FEATURE 1: AI Safety Audit
+        const generateAuditBtn = document.getElementById('generateAuditBtn');
+        const auditResult = document.getElementById('auditResult');
+        
+        generateAuditBtn.addEventListener('click', async () => {
+            const loads = loadsInput.value;
+            const years = yearsInput.value;
+            
+            // Loading State
+            generateAuditBtn.innerHTML = '<span class="loader"></span> Analyzing...';
+            generateAuditBtn.disabled = true;
+            auditResult.classList.remove('hidden');
+            auditResult.innerHTML = "Connecting to safety database...";
+
+            const systemPrompt = "You are a serious Fire Safety Expert. Provide a concise, authoritative 3-sentence assessment.";
+            const userPrompt = `A homeowner does ${loads} loads of laundry per week and hasn't cleaned their dryer vent in ${years} years. Write a stern warning about the specific risks (fire, carbon monoxide, or efficiency) created by this specific combination of high usage and neglect. End with a strong call to action to clean it immediately.`;
+
+            const text = await callGemini(userPrompt, systemPrompt);
+            
+            auditResult.innerHTML = `<strong>⚠️ Safety Assessment:</strong><br>${text}`;
+            generateAuditBtn.innerHTML = '✨ Analyze My Risk with AI';
+            generateAuditBtn.disabled = false;
+        });
+
+        // FEATURE 2: Ask the Expert
+        const askExpertBtn = document.getElementById('askExpertBtn');
+        const expertQuestion = document.getElementById('expertQuestion');
+        const expertResponseContainer = document.getElementById('expertResponseContainer');
+        const expertResponseText = document.getElementById('expertResponseText');
+
+        askExpertBtn.addEventListener('click', async () => {
+            const question = expertQuestion.value;
+            if (!question) return;
+
+            // UI Updates
+            askExpertBtn.disabled = true;
+            askExpertBtn.innerText = "...";
+            expertResponseContainer.classList.remove('hidden');
+            expertResponseText.innerHTML = '<span class="loader"></span> Thinking...';
+
+            const systemPrompt = "You are a friendly, expert technician for Clear Flow, a dryer vent cleaning company. Keep answers short (under 50 words), helpful, and professional. If a situation sounds dangerous (burning smell, hot dryer), urge them to book a service immediately.";
+            const userPrompt = `Customer Question: ${question}`;
+
+            const text = await callGemini(userPrompt, systemPrompt);
+
+            expertResponseText.innerText = text;
+            askExpertBtn.disabled = false;
+            askExpertBtn.innerText = "Ask";
+        });
+
+    </script>
+</body>
+</html>
